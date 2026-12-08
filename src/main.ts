@@ -8,13 +8,12 @@ import "./styles/motion.css";
 // Components & Effects
 import { renderBrowserHelp, showExternalBrowserModal } from "./components/BrowserHelp.ts";
 import { renderHero } from "./components/Hero.ts";
-import { renderMilestone } from "./components/Milestone.ts";
 import { renderInspiration } from "./components/Inspiration.ts";
 import { renderMessageCard } from "./components/MessageCard.ts";
 import { renderFooter } from "./components/Signature.ts";
 import { Icons } from "./components/icons.ts";
 import { initParticles } from "./effects/particles.ts";
-import { initCard3DTilt, initScroll3DFrames } from "./effects/card-3d.ts";
+import { initScroll3DFrames } from "./effects/card-3d.ts";
 import { triggerCelebrationConfetti } from "./effects/confetti.ts";
 import { copyLinkToClipboard, getCleanPageUrl, tryOpenExternalBrowser } from "./utils/external-browser.ts";
 import { prefersReducedMotion } from "./utils/motion-preference.ts";
@@ -27,6 +26,52 @@ function forceStartAtTop(): void {
     history.replaceState(null, "", window.location.pathname + window.location.search);
   }
   window.scrollTo(0, 0);
+}
+
+/**
+ * Custom back-to-top scroll curve:
+ * Starts gliding up slowly, then accelerates smoothly and zips to the top.
+ */
+function scrollToTopSlowThenZip(onComplete?: () => void): void {
+  if (prefersReducedMotion()) {
+    window.scrollTo(0, 0);
+    onComplete?.();
+    return;
+  }
+
+  const startY = window.scrollY || document.documentElement.scrollTop;
+  if (startY <= 0) {
+    onComplete?.();
+    return;
+  }
+
+  const duration = 1150;
+  const startTime = performance.now();
+
+  function easeSlowThenZip(t: number): number {
+    // First 35% of time moves only 14% of distance (slow glide),
+    // remaining 65% accelerates steeply to 100% (fast zip).
+    if (t < 0.35) {
+      return 0.14 * Math.pow(t / 0.35, 2);
+    }
+    return 0.14 + 0.86 * Math.pow((t - 0.35) / 0.65, 3.2);
+  }
+
+  function step(now: number) {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    const eased = easeSlowThenZip(progress);
+    window.scrollTo(0, Math.round(startY * (1 - eased)));
+
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      window.scrollTo(0, 0);
+      onComplete?.();
+    }
+  }
+
+  requestAnimationFrame(step);
 }
 
 function initApp() {
@@ -50,14 +95,13 @@ function initApp() {
             <span>The Golden Milestone</span>
           </div>
           <div class="top-nav-recipient">
-            FOR THỤC KHUÊ
+            For Thục Khuê
           </div>
         </nav>
       </div>
 
       <main>
         ${renderHero()}
-        ${renderMilestone()}
         ${renderInspiration()}
         ${renderMessageCard()}
         ${renderFooter()}
@@ -83,47 +127,20 @@ function initApp() {
     alertContainer.appendChild(alertElement);
   }
 
-  // Initialize Canvas Gold Particles
+  // Initialize Parallax Golden Sparkles
   initParticles("particles-canvas");
 
-  // Initialize 3D Keepsake Tilt & 3D Scroll Frames (Mobile + Desktop)
-  initCard3DTilt("interactive-card");
+  // Initialize Scroll 3D Frames (keepsake card #interactive-card stays completely still)
   initScroll3DFrames();
 
   // Initialize Scroll Progress Indicator
   initScrollProgress();
 
-  // Initialize Hero CTA ("Mở thiệp mừng") without mutating URL hash
-  const btnScrollMessage = document.getElementById("cta-scroll-message");
-  btnScrollMessage?.addEventListener("click", () => {
-    const target = document.getElementById("message-card");
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 16;
-      window.scrollTo({
-        top,
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-      });
-    }
-  });
-
-  // Initialize Confetti Moment Triggers
+  // Initialize Confetti Moment Triggers (independent multi-color stacking bursts)
   const btnHeroCelebrate = document.getElementById("btn-celebrate-hero");
   const btnCardCelebrate = document.getElementById("btn-celebrate-card");
   btnHeroCelebrate?.addEventListener("click", () => triggerCelebrationConfetti());
   btnCardCelebrate?.addEventListener("click", () => triggerCelebrationConfetti());
-
-  // Initialize Footer Back to Top Button
-  const btnBackToTop = document.getElementById("btn-back-to-top");
-  btnBackToTop?.addEventListener("click", () => {
-    if (window.location.hash) {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-    }
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
-  });
 
   // Initialize Footer Copy Button (always copies clean URL without hash)
   let footerCopyTimeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -139,7 +156,7 @@ function initApp() {
     }
   });
 
-  // Initialize Footer External Browser Helper Button (launches external browser or modal without jumping page)
+  // Initialize Footer External Browser Helper Button
   const btnFooterExternal = document.getElementById("btn-footer-external");
   btnFooterExternal?.addEventListener("click", () => {
     tryOpenExternalBrowser(() => {
@@ -147,7 +164,7 @@ function initApp() {
     });
   });
 
-  // Initialize Scroll Reveals
+  // Initialize Scroll Reveals + Slow-then-Zip Back to Top
   initScrollReveals();
 }
 
@@ -184,10 +201,13 @@ function initScrollReveals() {
     allElements.forEach((el) => {
       el.classList.add("is-revealed");
     });
+    document.getElementById("btn-back-to-top")?.addEventListener("click", () => {
+      scrollToTopSlowThenZip();
+    });
     return;
   }
 
-  // Stagger-reveal the top Hero section smoothly right on first frame
+  // Reveal the top Hero section smoothly on first frame
   const heroElements = document.querySelectorAll<HTMLElement>("#hero-top .reveal-on-scroll");
   requestAnimationFrame(() => {
     heroElements.forEach((el) => {
@@ -207,7 +227,7 @@ function initScrollReveals() {
     {
       root: null,
       threshold: 0.14,
-      rootMargin: "0px 0px -10% 0px",
+      rootMargin: "0px 0px -8% 0px",
     }
   );
 
@@ -217,17 +237,20 @@ function initScrollReveals() {
     }
   });
 
-  // Re-arm scroll reveals when user taps "Quay về đầu trang" so scrolling down again replays animations
+  // Slow-start-then-zip scroll to top + re-arm below-fold reveals
   const btnBackToTop = document.getElementById("btn-back-to-top");
   btnBackToTop?.addEventListener("click", () => {
-    window.setTimeout(() => {
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    scrollToTopSlowThenZip(() => {
       allElements.forEach((el) => {
         if (!el.closest("#hero-top") && el.getBoundingClientRect().top > window.innerHeight) {
           el.classList.remove("is-revealed");
           observer.observe(el);
         }
       });
-    }, 450);
+    });
   });
 }
 

@@ -100,3 +100,21 @@
   - `npm run check` (`tsc --noEmit`): **0 errors**
   - `npm run build` (`vite build`): **Built in 299ms**
   - `inspect.mjs` (`1440px`, `768px`, `390px`, `320px`): **0 FAIL** + visual check of `desktop-fold.jpg`, `desktop-page-01.jpg`, `mobile-fold.jpg`.
+
+
+---
+
+## [2026-12-08 10:40 GMT+7] — User Review Refinements (longpc.dev Typography, mymommacalled.com Animations, Stacking Multi-Color Confetti)
+
+- **Applied all 5 user comments:**
+  1. [`MessageCard.ts`](../src/components/MessageCard.ts): Removed `<h2>Lời Chúc Từ Trái Tim</h2>`, removed the duplicate text column, and kept `#interactive-card` completely static (`không động đậy`) with only the 2 action buttons (`Pháo hoa chúc mừng`, `Lưu thiệp`).
+  2. [`Hero.ts`](../src/components/Hero.ts): Removed `#cta-scroll-message` (`Mở thiệp mừng`), keeping `#btn-celebrate-hero` (`Tung hoa chúc mừng`).
+  3. [`main.ts`](../src/main.ts): Removed the `#milestone` section (`renderMilestone()`).
+  4. [`main.ts`](../src/main.ts): Replaced default smooth scroll on `#btn-back-to-top` with `scrollToTopSlowThenZip()` (glides slowly for the first 35%, then accelerates smoothly and zips to top).
+- **Confetti Upgrade ([`confetti.ts`](../src/effects/confetti.ts)):**
+  - Refactored to a persistent active loop that **appends** new independent dual-cannon + center bursts on every click without restarting falling pieces.
+  - Expanded palette to festive multi-color ribbons (`#F4B400`, `#FDE047`, `#FB7185`, `#38BDF8`, `#34D399`, `#FDBA74`, `#F97316`, `#FFFDF6`).
+- **Editorial Craft & Motion Inspiration (`longpc.dev` + `mymommacalled.com`):**
+  - Paired **Fraunces** display serif (`SOFT` / `WONK` optical styling + italic *Thục Khuê!*) with **Newsreader** literary serif body (`index.html`, `tokens.css`, `components.css`).
+  - Added blur-to-sharp cinematic entrance (`motion.css`), pointer-parallax golden starfield (`particles.ts`), and springy overshoot button hover (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
+- **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 225ms**), `inspect.mjs` (**0 FAIL** across all 4 viewports).

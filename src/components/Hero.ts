@@ -22,11 +22,8 @@ export function renderHero(): string {
         </p>
 
         <div class="hero-cta-group reveal-on-scroll delay-3">
-          <button type="button" class="btn-primary" id="cta-scroll-message">
-            Mở thiệp mừng ${Icons.arrowDown}
-          </button>
-          <button type="button" class="btn-secondary" id="btn-celebrate-hero">
-            ${Icons.starCrest} Tung hoa
+          <button type="button" class="btn-primary" id="btn-celebrate-hero">
+            ${Icons.starCrest} Tung hoa chúc mừng
           </button>
         </div>
 

@@ -11,24 +11,43 @@ interface ConfettiPiece {
   rotation: number;
   rotationSpeed: number;
   opacity: number;
+  age: number;
+  life: number;
 }
 
-let activeCleanup: (() => void) | null = null;
+const MULTI_COLOR_PALETTE = [
+  "#F4B400", // Sunlit Gold
+  "#FDE047", // Bright Canary
+  "#FB7185", // Warm Coral Rose
+  "#38BDF8", // Sky Blue
+  "#34D399", // Emerald Mint
+  "#FDBA74", // Warm Apricot
+  "#F97316", // Tangerine
+  "#FFFDF6", // Warm Ivory
+];
 
-/**
- * Triggers a single, purposeful burst of Champagne Gold & Ivory confetti.
- * Guards against concurrent duplicate canvases and cleans up after ~3.6s.
- */
-export function triggerCelebrationConfetti(): void {
-  if (prefersReducedMotion()) {
-    return;
-  }
+let canvas: HTMLCanvasElement | null = null;
+let ctx: CanvasRenderingContext2D | null = null;
+let viewW = 0;
+let viewH = 0;
+let rafId = 0;
+let lastTime = 0;
+const pieces: ConfettiPiece[] = [];
 
-  if (activeCleanup) {
-    activeCleanup();
-  }
+function syncSize() {
+  if (!canvas || !ctx) return;
+  viewW = window.innerWidth;
+  viewH = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(viewW * dpr);
+  canvas.height = Math.floor(viewH * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-  const canvas = document.createElement("canvas");
+function ensureCanvas(): boolean {
+  if (canvas && ctx) return true;
+
+  canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.position = "fixed";
   canvas.style.inset = "0";
@@ -38,94 +57,104 @@ export function triggerCelebrationConfetti(): void {
   canvas.style.zIndex = "999";
   document.body.appendChild(canvas);
 
-  const ctx = canvas.getContext("2d");
+  ctx = canvas.getContext("2d");
   if (!ctx) {
     canvas.remove();
-    return;
-  }
-
-  let viewW = window.innerWidth;
-  let viewH = window.innerHeight;
-
-  function syncSize() {
-    if (!ctx) return;
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(viewW * dpr);
-    canvas.height = Math.floor(viewH * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    canvas = null;
+    return false;
   }
 
   syncSize();
   window.addEventListener("resize", syncSize);
+  return true;
+}
 
-  const palette = ["#D49B27", "#E8BA46", "#F5DF9D", "#B0780B", "#FFFDF6"];
-  const count = viewW < 768 ? 55 : 90;
-  const pieces: ConfettiPiece[] = [];
-
+function spawnCannonBurst(originXRatio: number, originYRatio: number, baseAngle: number, count: number) {
   for (let i = 0; i < count; i++) {
-    const angle = (Math.random() * Math.PI) / 1.4 + Math.PI * 1.15;
-    const speed = Math.random() * 11 + 6;
+    const spread = (Math.random() - 0.5) * 1.15;
+    const angle = baseAngle + spread;
+    const speed = Math.random() * 12 + 7;
     pieces.push({
-      x: viewW * (0.25 + Math.random() * 0.5),
-      y: viewH * 0.55,
-      vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 4,
-      vy: Math.sin(angle) * speed - Math.random() * 5,
+      x: viewW * originXRatio + (Math.random() - 0.5) * 24,
+      y: viewH * originYRatio,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - Math.random() * 3,
       width: Math.random() * 9 + 5,
       height: Math.random() * 5 + 3,
-      color: palette[Math.floor(Math.random() * palette.length)],
+      color: MULTI_COLOR_PALETTE[Math.floor(Math.random() * MULTI_COLOR_PALETTE.length)],
       rotation: Math.random() * Math.PI * 2,
-      rotationSpeed: (Math.random() - 0.5) * 0.16,
+      rotationSpeed: (Math.random() - 0.5) * 0.2,
       opacity: 1,
+      age: 0,
+      life: 3200 + Math.random() * 1100,
     });
   }
+}
 
-  const startTime = performance.now();
-  const duration = 3600;
-  let rafId = 0;
+function step(now: number) {
+  if (!ctx || !canvas) return;
+  const dt = lastTime ? Math.min(32, now - lastTime) : 16;
+  const scale = dt / 16.67;
+  lastTime = now;
 
-  function cleanup() {
-    if (rafId) cancelAnimationFrame(rafId);
+  ctx.clearRect(0, 0, viewW, viewH);
+
+  for (let i = pieces.length - 1; i >= 0; i--) {
+    const p = pieces[i];
+    p.age += dt;
+    p.x += p.vx * scale;
+    p.y += p.vy * scale;
+    p.vy += 0.28 * scale; // gentle gravity
+    p.vx *= Math.pow(0.986, scale); // air drag
+    p.rotation += p.rotationSpeed * scale;
+
+    const progress = p.age / p.life;
+    p.opacity = progress > 0.72 ? Math.max(0, 1 - (progress - 0.72) / 0.28) : 1;
+
+    if (p.age >= p.life || p.y > viewH + 40) {
+      pieces.splice(i, 1);
+      continue;
+    }
+
+    ctx.save();
+    ctx.globalAlpha = p.opacity;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
+    ctx.restore();
+  }
+
+  if (pieces.length > 0) {
+    rafId = requestAnimationFrame(step);
+  } else {
+    rafId = 0;
+    lastTime = 0;
     window.removeEventListener("resize", syncSize);
     canvas.remove();
-    if (activeCleanup === cleanup) {
-      activeCleanup = null;
-    }
+    canvas = null;
+    ctx = null;
   }
+}
 
-  activeCleanup = cleanup;
+/**
+ * Triggers an independent, multi-color celebratory burst.
+ * Repeated clicks append new bursts seamlessly without interrupting active confetti.
+ */
+export function triggerCelebrationConfetti(): void {
+  if (prefersReducedMotion()) return;
+  if (!ensureCanvas()) return;
 
-  function animate(now: number) {
-    const elapsed = now - startTime;
-    if (elapsed > duration || !ctx) {
-      cleanup();
-      return;
-    }
+  const isMobile = viewW < 768;
+  const perSide = isMobile ? 28 : 44;
 
-    ctx.clearRect(0, 0, viewW, viewH);
+  // Dual festive cannons + center fountain for rich, layered celebration
+  spawnCannonBurst(0.22, 0.65, -Math.PI / 2.6, perSide);
+  spawnCannonBurst(0.78, 0.65, -Math.PI + Math.PI / 2.6, perSide);
+  spawnCannonBurst(0.5, 0.58, -Math.PI / 2, Math.round(perSide * 0.7));
 
-    const fadeStart = duration * 0.65;
-    const globalFade = elapsed > fadeStart ? 1 - (elapsed - fadeStart) / (duration - fadeStart) : 1;
-
-    for (const p of pieces) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.26;
-      p.vx *= 0.99;
-      p.rotation += p.rotationSpeed;
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.globalAlpha = Math.max(0, p.opacity * globalFade);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.width / 2, -p.height / 2, p.width, p.height);
-      ctx.restore();
-    }
-
-    rafId = requestAnimationFrame(animate);
+  if (!rafId) {
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(step);
   }
-
-  rafId = requestAnimationFrame(animate);
 }
