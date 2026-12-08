@@ -7,7 +7,8 @@ export function renderFooter(): string {
 
   return `
     <section class="section container" id="keepsake-banner">
-      <div class="commemorative-box reveal-on-scroll reveal-scale delay-1" data-tilt-scroll="true">
+      <div class="commemorative-box paper-card-pinned reveal-on-scroll reveal-scale delay-1">
+        <span class="washi-tape washi-tape-alt" aria-hidden="true"></span>
         <div class="commemorative-header">
           <h2 class="section-title" style="margin-bottom: var(--space-2xs);">
             Dấu Ấn Kỷ Niệm
@@ -39,8 +40,15 @@ export function renderFooter(): string {
         ${Icons.graduationCap}
       </div>
       <p class="footer-quote">
-        “The achievement is yours. The pride is ours.”
+        “The achievement is yours. The pride is ours.<span class="quote-close-accent">”</span>
       </p>
+
+      <div class="hkt-stamps" aria-label="Dấu ấn HKT - Hoàng, Khải, Tâm">
+        <span class="hkt-stamp">H</span>
+        <span class="hkt-stamp">K</span>
+        <span class="hkt-stamp">T</span>
+      </div>
+
       <p class="footer-sub">
         For Thục Khuê · From HKT (Hoàng - Khải - Tâm)
       </p>

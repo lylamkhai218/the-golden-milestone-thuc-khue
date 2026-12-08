@@ -1,26 +1,30 @@
 :root {
-  /* Sunlit Golden Atelier Palette */
+  /* Sunlit Golden Notebook Palette (Blending warm gold with longpc.dev paper craft) */
   --color-gold: #D49B27;
   --color-gold-bright: #E8BA46;
   --color-gold-light: #F5DF9D;
   --color-gold-tint: #FBF0CD;
   --color-gold-dark: #855800; /* 5.8:1 contrast on ivory */
-  --color-navy: #3B2809; /* Deep Espresso Bronze for crisp readability on gold */
+  --color-accent-terracotta: #B65A2B; /* Warm ochre-terracotta accent for handwritten notes & swashes */
+  --color-accent-ink: #2E4B73; /* Classic fountain-pen ink blue for elbow-arrow note */
+  --color-tape: rgba(232, 206, 146, 0.72); /* Translucent golden washi tape */
+  --color-margin-line: rgba(196, 142, 62, 0.34); /* Notebook double vertical rule */
+  --color-navy: #3B2809;
   --color-navy-deep: #241704;
   --color-navy-surface: #52380D;
-  --color-ivory: #FDF6E4; /* Warm Golden Cream ground */
-  --color-ivory-light: #FFFDF6;
-  --color-ivory-dark: #F6E9C6;
+  --color-ivory: #FCF5E3; /* Warm sunlit notebook paper */
+  --color-ivory-light: #FFFDF7;
+  --color-ivory-dark: #F5E7C3;
   --color-text-primary: #2B1D06;
-  --color-text-secondary: #5A4319; /* 7.8:1 contrast */
-  --color-text-muted: #705729; /* 5.4:1 contrast */
-  --color-surface-elevated: #FFFDF6;
+  --color-text-secondary: #5A4319;
+  --color-text-muted: #705729;
+  --color-surface-elevated: #FFFDF7;
 
-  /* Typography Families (2-typeface pairing inspired by longpc.dev) */
+  /* Typography Families (2-typeface pairing inspired by longpc.dev: Fraunces + Pangolin) */
   --font-display: "Fraunces", Georgia, serif;
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "Newsreader", Georgia, serif;
-  --font-hand: "Newsreader", Georgia, serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Fraunces", Georgia, serif;
+  --font-hand: "Pangolin", cursive, sans-serif;
 
   /* Fluid Type Scale (Calibrated for 320px-1920px viewports) */
   --text-xs: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);    /* 14-15px */

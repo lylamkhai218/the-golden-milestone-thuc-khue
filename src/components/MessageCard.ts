@@ -8,7 +8,8 @@ export function renderMessageCard(): string {
   return `
     <section class="section container" id="message-card">
       <div class="message-card-only">
-        <figure class="keepsake-static-frame reveal-on-scroll delay-1" id="interactive-card">
+        <figure class="keepsake-static-frame paper-card-pinned reveal-on-scroll delay-1" id="interactive-card">
+          <span class="washi-tape" aria-hidden="true"></span>
           <picture>
             <source srcset="${cardWebp}" type="image/webp" />
             <img

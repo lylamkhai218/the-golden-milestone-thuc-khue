@@ -118,3 +118,22 @@
   - Paired **Fraunces** display serif (`SOFT` / `WONK` optical styling + italic *Thục Khuê!*) with **Newsreader** literary serif body (`index.html`, `tokens.css`, `components.css`).
   - Added blur-to-sharp cinematic entrance (`motion.css`), pointer-parallax golden starfield (`particles.ts`), and springy overshoot button hover (`cubic-bezier(0.34, 1.56, 0.64, 1)`).
 - **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 225ms**), `inspect.mjs` (**0 FAIL** across all 4 viewports).
+
+
+---
+
+## [2026-12-08 11:18 GMT+7] — 60fps Confetti Optimization, Zero-Stutter Scroll-to-Top, longpc.dev Paper Craft & "Vẽ Nên Ước Mơ" Drawing Animation
+
+- **1. 60fps Multi-Color Confetti & Lightweight Sparkles ([`confetti.ts`](../src/effects/confetti.ts), [`particles.ts`](../src/effects/particles.ts)):**
+  - Switched confetti backing store to 1x logical resolution (`4x-9x` lower pixel fill cost), eliminated `ctx.save()` / `ctx.restore()` in favor of direct `ctx.setTransform(cos, sin, -sin, cos, x, y)`, switched removal to O(1) swap-and-pop, and bounded active particles (`150` desktop / `96` mobile) while preserving independent multi-color stacking bursts.
+- **2. Zero-Stutter Slow-then-Zip Back-to-Top ([`base.css`](../src/styles/base.css), [`main.ts`](../src/main.ts)):**
+  - Removed conflicting global `html { scroll-behavior: smooth; }` that fought JS `requestAnimationFrame` scroll frames on the first frames.
+  - Replaced piecewise easing with a continuous `Math.pow(t, 3.6)` curve (`scrollToTopSlowThenZip`) with automatic user-input cancellation and GPU `scaleX` scroll progress.
+- **3. Authentic `longpc.dev` Paper-Notebook Details ([`layout.css`](../src/styles/layout.css), [`components.css`](../src/styles/components.css), [`Hero.ts`](../src/components/Hero.ts), [`Inspiration.ts`](../src/components/Inspiration.ts), [`Signature.ts`](../src/components/Signature.ts)):**
+  - Added full-height SVG double vertical notebook margin rule, hand-drawn curved underline under `For Thục Khuê`, tilted `Pangolin` handwritten tag, animated terracotta brushstroke under `Thục Khuê!`, ink-blue elbow-arrow (`↳`) note, translucent golden washi tape strips pinning cards, golden marker highlight (`Lời nhắn`), accent closing quote `”`, and handcrafted `H` `K` `T` seal stamps.
+  - Removed the star SVG above the painting quote per user comment.
+- **4. Drawing Animation on "Vẽ Nên Ước Mơ" ([`icons.ts`](../src/components/icons.ts), [`motion.css`](../src/styles/motion.css)):**
+  - Added GPU-friendly SVG stroke-dashoffset sketch animation (`dreamSketchDraw`) with an animated gliding pencil tip drawing golden waves and a sparkle when scrolling into view.
+- **5. Pre-Defense Hero Copy ([`Hero.ts`](../src/components/Hero.ts), [`index.html`](../index.html)):**
+  - Updated opening message to cheer Thục Khuê ahead of her Master's thesis defense: *"Chúc Thục Khuê thật tự tin, bình tĩnh và bảo vệ luận án Thạc sĩ thật rực rỡ!"*
+- **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 221ms**), `inspect.mjs` (**0 FAIL** across `1440px`, `768px`, `390px`, `320px`) + visual review of desktop & mobile renders.

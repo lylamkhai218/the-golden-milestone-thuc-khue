@@ -84,6 +84,10 @@
 }
 
 .top-nav-recipient {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   font-family: var(--font-hand);
   font-size: var(--text-sm);
   font-weight: 400;
@@ -91,9 +95,53 @@
   white-space: nowrap;
 }
 
+.nav-underline-svg {
+  width: 108%;
+  height: 9px;
+  color: var(--color-accent-terracotta);
+  margin-top: -2px;
+  pointer-events: none;
+}
+
+.nav-underline-svg svg {
+  width: 100%;
+  height: 100%;
+}
+
 @media (min-width: 640px) {
   .top-nav-recipient {
     font-size: var(--text-base);
+  }
+}
+
+/* Notebook Double Vertical Margin Line (longpc.dev paper craft) */
+.notebook-margin {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 8px;
+  height: 100dvh;
+  color: var(--color-margin-line);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.notebook-margin svg {
+  width: 8px;
+  height: 100%;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .notebook-margin {
+    left: 28px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .notebook-margin {
+    left: max(36px, calc(50% - 580px));
   }
 }
 

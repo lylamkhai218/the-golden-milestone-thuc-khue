@@ -13,10 +13,11 @@ import { renderMessageCard } from "./components/MessageCard.ts";
 import { renderFooter } from "./components/Signature.ts";
 import { Icons } from "./components/icons.ts";
 import { initParticles } from "./effects/particles.ts";
-import { initScroll3DFrames } from "./effects/card-3d.ts";
 import { triggerCelebrationConfetti } from "./effects/confetti.ts";
 import { copyLinkToClipboard, getCleanPageUrl, tryOpenExternalBrowser } from "./utils/external-browser.ts";
 import { prefersReducedMotion } from "./utils/motion-preference.ts";
+
+let activeScrollTopRaf = 0;
 
 function forceStartAtTop(): void {
   if ("scrollRestoration" in history) {
@@ -29,10 +30,16 @@ function forceStartAtTop(): void {
 }
 
 /**
- * Custom back-to-top scroll curve:
- * Starts gliding up slowly, then accelerates smoothly and zips to the top.
+ * Ultra-smooth back-to-top scroll curve (zero stutter):
+ * Uses a single continuous easeInQuart curve (t^3.6) with zero CSS smooth-scroll conflict:
+ * starts gliding gently up, then accelerates smoothly and zips to y = 0.
  */
 function scrollToTopSlowThenZip(onComplete?: () => void): void {
+  if (activeScrollTopRaf) {
+    cancelAnimationFrame(activeScrollTopRaf);
+    activeScrollTopRaf = 0;
+  }
+
   if (prefersReducedMotion()) {
     window.scrollTo(0, 0);
     onComplete?.();
@@ -45,33 +52,46 @@ function scrollToTopSlowThenZip(onComplete?: () => void): void {
     return;
   }
 
-  const duration = 1150;
-  const startTime = performance.now();
+  const duration = 1050;
+  let startTime = 0;
 
-  function easeSlowThenZip(t: number): number {
-    // First 35% of time moves only 14% of distance (slow glide),
-    // remaining 65% accelerates steeply to 100% (fast zip).
-    if (t < 0.35) {
-      return 0.14 * Math.pow(t / 0.35, 2);
+  const cancelOnUserInput = () => {
+    if (activeScrollTopRaf) {
+      cancelAnimationFrame(activeScrollTopRaf);
+      activeScrollTopRaf = 0;
     }
-    return 0.14 + 0.86 * Math.pow((t - 0.35) / 0.65, 3.2);
+    detachCancel();
+  };
+
+  function detachCancel() {
+    window.removeEventListener("wheel", cancelOnUserInput);
+    window.removeEventListener("touchstart", cancelOnUserInput);
   }
 
-  function step(now: number) {
-    const elapsed = now - startTime;
-    const progress = Math.min(1, elapsed / duration);
-    const eased = easeSlowThenZip(progress);
-    window.scrollTo(0, Math.round(startY * (1 - eased)));
+  window.addEventListener("wheel", cancelOnUserInput, { passive: true });
+  window.addEventListener("touchstart", cancelOnUserInput, { passive: true });
 
-    if (progress < 1) {
-      requestAnimationFrame(step);
+  function step(now: number) {
+    if (!startTime) startTime = now;
+    const elapsed = now - startTime;
+    const t = Math.min(1, elapsed / duration);
+
+    // Continuous C-infinity curve: slow gentle start -> rapid zip to top
+    const eased = Math.pow(t, 3.6);
+    const nextY = startY * (1 - eased);
+    window.scrollTo(0, nextY);
+
+    if (t < 1) {
+      activeScrollTopRaf = requestAnimationFrame(step);
     } else {
+      activeScrollTopRaf = 0;
+      detachCancel();
       window.scrollTo(0, 0);
       onComplete?.();
     }
   }
 
-  requestAnimationFrame(step);
+  activeScrollTopRaf = requestAnimationFrame(step);
 }
 
 function initApp() {
@@ -80,10 +100,16 @@ function initApp() {
   const app = document.getElementById("app");
   if (!app) return;
 
-  // Mount Application Shell
+  // Mount Application Shell (with longpc.dev-inspired notebook double margin line)
   app.innerHTML = `
     <div class="scroll-progress-track" aria-hidden="true">
       <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+    <div class="notebook-margin" data-ui="notebook-margin" aria-hidden="true">
+      <svg width="8" height="100%" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="1" y1="0" x2="1" y2="100%" stroke="currentColor" stroke-width="1.5" />
+        <line x1="6.5" y1="0" x2="6.5" y2="100%" stroke="currentColor" stroke-width="1.5" />
+      </svg>
     </div>
     <canvas id="particles-canvas" aria-hidden="true"></canvas>
     <div id="browser-alert-container"></div>
@@ -95,7 +121,8 @@ function initApp() {
             <span>The Golden Milestone</span>
           </div>
           <div class="top-nav-recipient">
-            For Thục Khuê
+            <span class="nav-active-label">For Thục Khuê</span>
+            <span class="nav-underline-svg">${Icons.navUnderline}</span>
           </div>
         </nav>
       </div>
@@ -127,16 +154,13 @@ function initApp() {
     alertContainer.appendChild(alertElement);
   }
 
-  // Initialize Parallax Golden Sparkles
+  // Initialize Lightweight Parallax Golden Sparkles
   initParticles("particles-canvas");
-
-  // Initialize Scroll 3D Frames (keepsake card #interactive-card stays completely still)
-  initScroll3DFrames();
 
   // Initialize Scroll Progress Indicator
   initScrollProgress();
 
-  // Initialize Confetti Moment Triggers (independent multi-color stacking bursts)
+  // Initialize Confetti Moment Triggers (60fps independent multi-color stacking bursts)
   const btnHeroCelebrate = document.getElementById("btn-celebrate-hero");
   const btnCardCelebrate = document.getElementById("btn-celebrate-card");
   btnHeroCelebrate?.addEventListener("click", () => triggerCelebrationConfetti());
@@ -164,7 +188,7 @@ function initApp() {
     });
   });
 
-  // Initialize Scroll Reveals + Slow-then-Zip Back to Top
+  // Initialize Scroll Reveals + Smooth Slow-then-Zip Back to Top
   initScrollReveals();
 }
 
@@ -177,8 +201,8 @@ function initScrollProgress() {
     ticking = false;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    bar!.style.width = `${progress.toFixed(1)}%`;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+    bar!.style.transform = `scaleX(${progress.toFixed(4)})`;
   }
 
   window.addEventListener(
@@ -227,7 +251,7 @@ function initScrollReveals() {
     {
       root: null,
       threshold: 0.14,
-      rootMargin: "0px 0px -8% 0px",
+      rootMargin: "0px 0px -6% 0px",
     }
   );
 
@@ -237,7 +261,7 @@ function initScrollReveals() {
     }
   });
 
-  // Slow-start-then-zip scroll to top + re-arm below-fold reveals
+  // Smooth slow-start-then-zip scroll to top + re-arm below-fold reveals
   const btnBackToTop = document.getElementById("btn-back-to-top");
   btnBackToTop?.addEventListener("click", () => {
     if (window.location.hash) {

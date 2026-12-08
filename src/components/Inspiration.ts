@@ -10,9 +10,13 @@ export function renderInspiration(): string {
       <div class="painting-editorial">
         <div class="painting-header reveal-on-scroll delay-1">
           <h2 class="section-title">Vẽ Nên Ước Mơ</h2>
+          <div class="dream-sketch-stage" aria-hidden="true">
+            ${Icons.dreamSketchDraw}
+          </div>
         </div>
 
-        <figure class="painting-frame reveal-on-scroll reveal-scale delay-2" data-tilt-scroll="true">
+        <figure class="painting-frame paper-card-pinned reveal-on-scroll reveal-scale delay-2">
+          <span class="washi-tape washi-tape-alt" aria-hidden="true"></span>
           <div class="painting-media-wrap">
             <picture>
               <source srcset="${paintWebp}" type="image/webp" />
@@ -29,11 +33,11 @@ export function renderInspiration(): string {
           </div>
 
           <figcaption class="painting-caption-box reveal-on-scroll delay-2">
-            <div class="painting-wish-icon">
-              ${Icons.starCrest}
-            </div>
+            <p class="caption-marker-tag">
+              <span class="marker-highlight">Lời nhắn</span> từ HKT
+            </p>
             <blockquote class="painting-wish-quote">
-              “Hãy tự do vẽ nên bức tranh ước mơ mà Khuê hằng ấp ủ, bằng bất cứ tia sáng ấm áp nào đang lấp lánh bên trong mình. Cứ vững vàng và tự tin tiến bước nhé, bởi trên hành trình này, chính Khuê đã là vầng sáng rực rỡ và đáng tự hào nhất.”
+              “Hãy tự do vẽ nên bức tranh ước mơ mà Khuê hằng ấp ủ, bằng bất cứ tia sáng ấm áp nào đang lấp lánh bên trong mình. Cứ vững vàng và tự tin tiến bước nhé, bởi trên hành trình này, chính Khuê đã là vầng sáng rực rỡ và đáng tự hào nhất.<span class="quote-close-accent">”</span>
             </blockquote>
           </figcaption>
         </figure>
