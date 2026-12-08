@@ -26,7 +26,7 @@ export function initParticles(canvasId: string): () => void {
   let viewportWidth = window.innerWidth;
   let viewportHeight = window.innerHeight;
 
-  const colors = ["#C5A052", "#E7D4AA", "#E9D39D", "#F8EBCB"];
+  const colors = ["#D49B27", "#E8BA46", "#F5DF9D", "#C88A12"];
   const particles: Particle[] = [];
 
   function applyCanvasSize(w: number, h: number) {

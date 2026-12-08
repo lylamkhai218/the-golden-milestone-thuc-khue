@@ -82,3 +82,21 @@
   - Changed `#cta-scroll-message` (`Mở thiệp mừng`) from `<a href="#message-card">` to `<button type="button">` using smooth JS scroll so `#message-card` never enters the URL bar.
 - **6. Footer Back-to-Top Button & Copyright ([`Signature.ts`](../src/components/Signature.ts), [`icons.ts`](../src/components/icons.ts), [`main.ts`](../src/main.ts)):**
   - Added `#btn-back-to-top` (`Quay về đầu trang` with `Icons.arrowUp`) and `© Copyright Thục Khuê, HKT. All rights reserved.` at the bottom of the footer.
+
+
+---
+
+## [2026-12-08 10:18 GMT+7] — Sunlit Golden Gallery Redesign (Condensed Copy & Golden Theme)
+
+- **Design Direction Shift:**
+  - Transitioned from the dark-navy / ivory split layout to a **Sunlit Golden Gallery** editorial aesthetic (`#FDF6E4` warm golden cream ground, `#F5DF9D` sunlit gold band, `#E8BA46` burnished gold buttons, `#3B2809` / `#2B1D06` deep espresso ink for crisp contrast).
+  - Updated particle dust ([`particles.ts`](../src/effects/particles.ts)) and celebration confetti ([`confetti.ts`](../src/effects/confetti.ts)) palettes to pure golden-amber tones.
+- **Condensed Copy ("Bớt chữ lại", preserving all images & core wishes):**
+  - Streamlined [`Hero.ts`](../src/components/Hero.ts) into a centered gallery composition with a single crisp subtitle and 2 compact buttons above the framed graduation portrait.
+  - Replaced the 4-row dark navy ledger in [`Milestone.ts`](../src/components/Milestone.ts) with a concise sunlit-gold band and 3 clean typographic facts (`Nhân vật chính`, `Cột mốc`, `Gửi tặng từ`).
+  - Kept the core wish quote under the painting in [`Inspiration.ts`](../src/components/Inspiration.ts), the verbatim congratulatory message + `From HKT (Hoàng - Khải - Tâm)` in [`MessageCard.ts`](../src/components/MessageCard.ts), and concise footer controls in [`Signature.ts`](../src/components/Signature.ts).
+- **Verification:**
+  - `lint.mjs`: **0 FAIL**
+  - `npm run check` (`tsc --noEmit`): **0 errors**
+  - `npm run build` (`vite build`): **Built in 299ms**
+  - `inspect.mjs` (`1440px`, `768px`, `390px`, `320px`): **0 FAIL** + visual check of `desktop-fold.jpg`, `desktop-page-01.jpg`, `mobile-fold.jpg`.

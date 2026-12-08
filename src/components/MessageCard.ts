@@ -9,9 +9,6 @@ export function renderMessageCard(): string {
     <section class="section container" id="message-card">
       <div class="painting-header reveal-on-scroll delay-1">
         <h2 class="section-title">Lời Chúc Từ Trái Tim</h2>
-        <p class="painting-intro">
-          Tấm thiệp và trọn vẹn tâm tình từ Hoàng, Khải và Tâm gửi đến Thục Khuê.
-        </p>
       </div>
 
       <div class="message-showcase-split">
@@ -40,7 +37,7 @@ export function renderMessageCard(): string {
             “Chúc Thục Khuê có một buổi bảo vệ luận án thạc sĩ thật suôn sẻ và thành công nhé! Sau hành trình dài nỗ lực, nghiên cứu và miệt mài, mong Khuê sẽ thật tự tin, bình tĩnh, lập luận sắc bén để chinh phục hội đồng và đạt được kết quả xứng đáng nhất. Chúc mừng tân Thạc sĩ tương lai!”
           </blockquote>
 
-          <div class="signature-block" style="text-align: left; margin-top: var(--space-md);">
+          <div class="signature-block">
             <p class="signature-handwriting">With love, HKT</p>
             <p class="signature-names">From HKT (Hoàng - Khải - Tâm)</p>
           </div>
@@ -54,7 +51,7 @@ export function renderMessageCard(): string {
               download="Thiep-Chuc-Mung-Thuc-Khue-HKT.png"
               class="btn-secondary"
             >
-              ${Icons.download} Lưu thiệp kỷ niệm
+              ${Icons.download} Lưu thiệp
             </a>
           </div>
         </div>

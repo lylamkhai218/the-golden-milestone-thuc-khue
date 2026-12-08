@@ -7,29 +7,27 @@ export function renderHero(): string {
 
   return `
     <header class="hero-section container" id="hero-top">
-      <div class="hero-split">
-        <div class="hero-copy-col">
-          <div class="hero-crest reveal-on-scroll delay-1">
-            ${Icons.graduationCap}
-          </div>
+      <div class="hero-gallery-layout">
+        <div class="hero-crest reveal-on-scroll delay-1">
+          ${Icons.graduationCap}
+        </div>
 
-          <h1 class="hero-title reveal-on-scroll delay-1">
-            Congratulations,
-            <span class="hero-title-highlight">Thục Khuê!</span>
-          </h1>
+        <h1 class="hero-title reveal-on-scroll delay-1">
+          Congratulations,
+          <span class="hero-title-highlight">Thục Khuê!</span>
+        </h1>
 
-          <p class="hero-subtitle reveal-on-scroll delay-2">
-            Một hành trình nỗ lực, một cột mốc đáng tự hào. Chúc mừng Thục Khuê bảo vệ thành công luận án Thạc sĩ.
-          </p>
+        <p class="hero-subtitle reveal-on-scroll delay-2">
+          Chúc mừng tân Thạc sĩ Thục Khuê bảo vệ luận án thành công.
+        </p>
 
-          <div class="hero-cta-group reveal-on-scroll delay-3">
-            <button type="button" class="btn-primary" id="cta-scroll-message">
-              Mở thiệp mừng ${Icons.arrowDown}
-            </button>
-            <button type="button" class="btn-secondary" id="btn-celebrate-hero">
-              ${Icons.starCrest} Tung hoa chúc mừng
-            </button>
-          </div>
+        <div class="hero-cta-group reveal-on-scroll delay-3">
+          <button type="button" class="btn-primary" id="cta-scroll-message">
+            Mở thiệp mừng ${Icons.arrowDown}
+          </button>
+          <button type="button" class="btn-secondary" id="btn-celebrate-hero">
+            ${Icons.starCrest} Tung hoa
+          </button>
         </div>
 
         <figure class="hero-portrait-frame reveal-on-scroll reveal-scale delay-2" data-tilt-scroll="true">
@@ -48,7 +46,7 @@ export function renderHero(): string {
             </picture>
           </div>
           <figcaption class="hero-portrait-caption">
-            <span>Thục Khuê - Rạng rỡ trên hành trình tri thức</span>
+            <span>Thục Khuê - Rạng rỡ ngày bảo vệ</span>
             <span class="caption-seal">${Icons.laurelWreath}</span>
           </figcaption>
         </figure>

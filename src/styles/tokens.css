@@ -1,18 +1,20 @@
 :root {
-  /* Brand Color Palette */
-  --color-gold: #C5A052;
-  --color-gold-light: #E7D4AA;
-  --color-gold-dark: #7A5612; /* 5.1:1 contrast on ivory */
-  --color-navy: #172B46;
-  --color-navy-deep: #0F1D30;
-  --color-navy-surface: #223755;
-  --color-ivory: #F8F1E3;
-  --color-ivory-light: #FFFDF8;
-  --color-ivory-dark: #EFE6D5;
-  --color-text-primary: #172B46;
-  --color-text-secondary: #354152; /* 7.5:1 contrast */
-  --color-text-muted: #4A5668; /* 5.2:1 contrast */
-  --color-surface-elevated: #FFFDF8;
+  /* Sunlit Golden Atelier Palette */
+  --color-gold: #D49B27;
+  --color-gold-bright: #E8BA46;
+  --color-gold-light: #F5DF9D;
+  --color-gold-tint: #FBF0CD;
+  --color-gold-dark: #855800; /* 5.8:1 contrast on ivory */
+  --color-navy: #3B2809; /* Deep Espresso Bronze for crisp readability on gold */
+  --color-navy-deep: #241704;
+  --color-navy-surface: #52380D;
+  --color-ivory: #FDF6E4; /* Warm Golden Cream ground */
+  --color-ivory-light: #FFFDF6;
+  --color-ivory-dark: #F6E9C6;
+  --color-text-primary: #2B1D06;
+  --color-text-secondary: #5A4319; /* 7.8:1 contrast */
+  --color-text-muted: #705729; /* 5.4:1 contrast */
+  --color-surface-elevated: #FFFDF6;
 
   /* Typography Families */
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -23,10 +25,10 @@
   --text-xs: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);    /* 14-15px */
   --text-sm: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);         /* 15-16px */
   --text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);    /* 17-19px body */
-  --text-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);      /* 20-23px */
-  --text-xl: clamp(1.5rem, 1.35rem + 0.6vw, 1.85rem);         /* 24-30px */
-  --text-2xl: clamp(1.875rem, 1.6rem + 1.25vw, 2.5rem);       /* 30-40px */
-  --text-3xl: clamp(2.25rem, 1.85rem + 2vw, 3.25rem);         /* 36-52px */
+  --text-lg: clamp(1.2rem, 1.12rem + 0.35vw, 1.375rem);       /* 19-22px */
+  --text-xl: clamp(1.4rem, 1.25rem + 0.55vw, 1.75rem);        /* 22-28px */
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.15vw, 2.35rem);       /* 28-38px */
+  --text-3xl: clamp(2.1rem, 1.75rem + 1.8vw, 3rem);           /* 34-48px */
   --text-monument: clamp(2.125rem, 1.15rem + 5.5vw, 5.25rem); /* 34px at 320px up to 84px at 1440px */
 
   /* Spacing Scale */
@@ -39,15 +41,16 @@
   --space-2xl: 48px;
   --space-3xl: 64px;
   --space-4xl: 96px;
-  --space-section: clamp(72px, 8vw, 136px);
+  --space-section: clamp(56px, 6.5vw, 108px);
 
   /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-arch: 180px 180px 24px 24px;
   --radius-full: 9999px;
 
   /* Container & Margins */
-  --container-max-width: 1120px;
+  --container-max-width: 1080px;
   --page-margin: clamp(16px, 5vw, 32px);
 }

@@ -60,7 +60,7 @@ export function triggerCelebrationConfetti(): void {
   syncSize();
   window.addEventListener("resize", syncSize);
 
-  const palette = ["#C5A052", "#E7D4AA", "#A77B2D", "#172B46", "#FFFDF8"];
+  const palette = ["#D49B27", "#E8BA46", "#F5DF9D", "#B0780B", "#FFFDF6"];
   const count = viewW < 768 ? 55 : 90;
   const pieces: ConfettiPiece[] = [];
 

@@ -9,8 +9,8 @@ export function renderFooter(): string {
     <section class="section container" id="keepsake-banner">
       <div class="commemorative-box reveal-on-scroll reveal-scale delay-1" data-tilt-scroll="true">
         <div class="commemorative-header">
-          <h2 class="section-title" style="margin-bottom: var(--space-xs);">
-            Dấu Ấn Kỷ Niệm Từ HKT
+          <h2 class="section-title" style="margin-bottom: var(--space-2xs);">
+            Dấu Ấn Kỷ Niệm
           </h2>
           <p class="commemorative-sub">
             Thành tựu này là của Khuê. Niềm tự hào này là của chúng mình.
@@ -42,9 +42,7 @@ export function renderFooter(): string {
         “The achievement is yours. The pride is ours.”
       </p>
       <p class="footer-sub">
-        Made with pride, for Thục Khuê · THE GOLDEN MILESTONE
-        <br />
-        From HKT (Hoàng - Khải - Tâm)
+        For Thục Khuê · From HKT (Hoàng - Khải - Tâm)
       </p>
 
       <div class="footer-tools">
@@ -52,10 +50,10 @@ export function renderFooter(): string {
           ${Icons.arrowUp} Quay về đầu trang
         </button>
         <button type="button" class="btn-footer-link" id="btn-footer-copy">
-          ${Icons.copy} Sao chép liên kết trang
+          ${Icons.copy} Sao chép liên kết
         </button>
         <button type="button" class="btn-footer-link" id="btn-footer-external">
-          ${Icons.compass} Mở bằng trình duyệt ngoài
+          ${Icons.compass} Mở trình duyệt ngoài
         </button>
       </div>
 

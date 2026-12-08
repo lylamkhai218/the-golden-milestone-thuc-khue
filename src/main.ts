@@ -132,9 +132,9 @@ function initApp() {
     const ok = await copyLinkToClipboard(getCleanPageUrl(window.location.href));
     if (ok && btnFooterCopy) {
       if (footerCopyTimeoutId) clearTimeout(footerCopyTimeoutId);
-      btnFooterCopy.innerHTML = `${Icons.check} Đã sao chép liên kết`;
+      btnFooterCopy.innerHTML = `${Icons.check} Đã sao chép`;
       footerCopyTimeoutId = setTimeout(() => {
-        btnFooterCopy.innerHTML = `${Icons.copy} Sao chép liên kết trang`;
+        btnFooterCopy.innerHTML = `${Icons.copy} Sao chép liên kết`;
       }, 2200);
     }
   });
