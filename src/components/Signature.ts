@@ -1,5 +1,6 @@
 import { Icons } from "./icons.ts";
 import { assetUrl } from "../utils/asset-url.ts";
+import { renderPrepStation } from "./PrepStation.ts";
 
 export function renderFooter(): string {
   const commWebp = assetUrl("assets/khue-commemorative.webp");
@@ -52,6 +53,8 @@ export function renderFooter(): string {
       <p class="footer-sub">
         For Thục Khuê · From HKT (Hoàng - Khải - Tâm)
       </p>
+
+      ${renderPrepStation()}
 
       <div class="footer-tools">
         <button type="button" class="btn-back-to-top" id="btn-back-to-top">

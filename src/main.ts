@@ -11,6 +11,7 @@ import { renderHero } from "./components/Hero.ts";
 import { renderInspiration } from "./components/Inspiration.ts";
 import { renderMessageCard } from "./components/MessageCard.ts";
 import { renderFooter } from "./components/Signature.ts";
+import { initPrepStation } from "./components/PrepStation.ts";
 import { Icons } from "./components/icons.ts";
 import { initParticles } from "./effects/particles.ts";
 import { triggerCelebrationConfetti } from "./effects/confetti.ts";
@@ -187,6 +188,9 @@ function initApp() {
       showExternalBrowserModal();
     });
   });
+
+  // Initialize Live Countdown & Persistent Checklist
+  initPrepStation();
 
   // Initialize Scroll Reveals + Smooth Slow-then-Zip Back to Top
   initScrollReveals();

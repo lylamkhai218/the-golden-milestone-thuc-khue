@@ -21,7 +21,7 @@ export function renderHero(): string {
         </h1>
 
         <p class="hero-subtitle reveal-on-scroll delay-2">
-          Chúc Thục Khuê thật tự tin, bình tĩnh và bảo vệ luận án Thạc sĩ thật rực rỡ!
+          Chúc Thục Khuê thật tự tin, bình tĩnh, bản lĩnh, thống lĩnh phòng bảo vệ <span class="hero-subtitle-whisper">luận án Thạc sĩ!</span>
         </p>
 
         <p class="hero-elbow-note reveal-on-scroll delay-3">

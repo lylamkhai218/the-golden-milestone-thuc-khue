@@ -192,7 +192,14 @@
   color: var(--color-text-primary);
   line-height: 1.5;
   margin-bottom: var(--space-sm);
-  max-width: 560px;
+  max-width: 580px;
+}
+
+.hero-subtitle-whisper {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 /* Elbow arrow personal note in classic ink blue (longpc.dev detail) */
@@ -560,7 +567,275 @@
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
   line-height: 1.65;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+/* Pre-Defense Countdown & Checklist Station (Compact One-Handed Mobile Layout) */
+.prep-station {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto var(--space-xl);
+  text-align: left;
+}
+
+.prep-card {
+  background-color: var(--color-ivory-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .prep-card {
+    padding: var(--space-xl) var(--space-xl) var(--space-lg);
+  }
+}
+
+.countdown-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.countdown-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.countdown-target {
+  font-family: var(--font-hand);
+  font-size: var(--text-xs);
+  color: var(--color-accent-terracotta);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.countdown-cell {
+  background-color: var(--color-gold-tint);
+  border-radius: var(--radius-md);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.countdown-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--color-gold-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.countdown-done-banner {
+  background-color: var(--color-gold-light);
+  color: var(--color-navy-deep);
+  font-family: var(--font-hand);
+  font-size: var(--text-base);
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.prep-checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.prep-checklist-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.prep-progress-pill {
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  background-color: var(--color-gold-tint);
+  color: var(--color-gold-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.prep-progress-pill.is-complete {
+  background-color: var(--color-gold-bright);
+  color: var(--color-navy-deep);
+}
+
+.prep-checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prep-check-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-ivory);
+  color: var(--color-text-primary);
+  text-align: left;
+  transition: background-color 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.prep-check-item:active {
+  transform: scale(0.985);
+}
+
+.prep-check-item:hover {
+  background-color: var(--color-gold-tint);
+}
+
+.prep-check-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--color-ivory-dark);
+  color: var(--color-navy-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.prep-check-box svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.prep-check-text {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.prep-check-item.is-checked {
+  background-color: var(--color-gold-tint);
+}
+
+.prep-check-item.is-checked .prep-check-box {
+  background-color: var(--color-gold-bright);
+}
+
+.prep-check-item.is-checked .prep-check-box svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.prep-check-item.is-checked .prep-check-text {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.prep-storage-note {
+  margin-top: var(--space-sm);
+  font-family: var(--font-hand);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Mobile-First One-Handed Ergonomics & Single-Screen Fit */
+@media (max-width: 639px) {
+  .hero-section {
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-xl);
+  }
+
+  .hero-hand-tag {
+    margin-bottom: var(--space-xs);
+  }
+
+  .hero-cta-group {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-portrait-frame {
+    padding: var(--space-sm);
+  }
+
+  .section {
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
+
+  #message-card {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .prep-station {
+    margin-bottom: var(--space-lg);
+  }
+
+  .prep-card {
+    padding: var(--space-lg) var(--space-sm) var(--space-md);
+  }
+
+  .countdown-grid {
+    gap: 6px;
+    margin-bottom: var(--space-md);
+  }
+
+  .prep-check-item {
+    padding: 6px 10px;
+  }
+
+  .message-card-only {
+    gap: var(--space-md);
+  }
+
+  .message-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .message-actions .btn-primary,
+  .message-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .footer-tools {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .footer-tools .btn-back-to-top,
+  .footer-tools .btn-footer-link {
+    width: 100%;
+  }
 }
 
 .footer-tools {

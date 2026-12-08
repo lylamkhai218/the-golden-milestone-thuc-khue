@@ -104,7 +104,7 @@ export const Icons = {
     <svg viewBox="0 0 280 44" fill="none" aria-hidden="true">
       <path class="sketch-path sketch-wave" d="M12 28C48 12 88 38 134 22C176 7 216 34 252 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
       <path class="sketch-path sketch-accent" d="M24 34C64 22 104 40 144 28" stroke="#D49B27" stroke-width="1.8" stroke-linecap="round"/>
-      <path class="sketch-path sketch-spark" d="M262 8L264.5 14.5L271 17L264.5 19.5L262 26L259.5 19.5L253 17L259.5 14.5Z" stroke="#B65A2B" stroke-width="1.8" stroke-linejoin="round"/>
+      <path class="sketch-path sketch-spark" d="M262 8L264.5 14.5L271 17L264.5 19.5L262 26L259.5 19.5L253 17L259.5 14.5Z" stroke="#A66E00" stroke-width="1.8" stroke-linejoin="round"/>
       <g class="sketch-pencil" transform="translate(248 10)">
         <path d="M2 10L10 2L14 6L6 14L1 15L2 10Z" fill="#FFFDF7" stroke="#52380D" stroke-width="1.6" stroke-linejoin="round"/>
       </g>

@@ -137,3 +137,21 @@
 - **5. Pre-Defense Hero Copy ([`Hero.ts`](../src/components/Hero.ts), [`index.html`](../index.html)):**
   - Updated opening message to cheer Thục Khuê ahead of her Master's thesis defense: *"Chúc Thục Khuê thật tự tin, bình tĩnh và bảo vệ luận án Thạc sĩ thật rực rỡ!"*
 - **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 221ms**), `inspect.mjs` (**0 FAIL** across `1440px`, `768px`, `390px`, `320px`) + visual review of desktop & mobile renders.
+
+
+---
+
+## [2026-12-08 11:51 GMT+7] — Humorous Pre-Defense Whisper, Golden Bubbles, 09/12/2026 Countdown & Persistent Checklist
+
+- **1. Humorous Fine-Print Subtitle ([`Hero.ts`](../src/components/Hero.ts), [`components.css`](../src/styles/components.css), [`index.html`](../index.html)):**
+  - Updated Hero subtitle to `"Chúc Thục Khuê thật tự tin, bình tĩnh, bản lĩnh, thống lĩnh phòng bảo vệ luận án Thạc sĩ!"` with `<span class="hero-subtitle-whisper">luận án Thạc sĩ!</span>` scaled down (`0.72em`) while preserving legible contrast on mobile & desktop.
+- **2. Enhanced Rising Golden Bubbles ([`particles.ts`](../src/effects/particles.ts)):**
+  - Increased particle count (`26` mobile / `44` desktop) and introduced hollow champagne bubble rings alongside luminous golden orbs with sinusoidal horizontal sway.
+- **3 & 4. Pre-Defense Countdown & Persistent Checklist Placed After Signature ([`PrepStation.ts`](../src/components/PrepStation.ts), [`prep-storage.ts`](../src/utils/prep-storage.ts), [`Signature.ts`](../src/components/Signature.ts)):**
+  - Mounted compact `#prep-station` right after `"For Thục Khuê · From HKT (Hoàng - Khải - Tâm)"` featuring:
+    - Live countdown to `2026-12-09T08:00:00+07:00` (`Ngày` / `Giờ` / `Phút` / `Giây`) with tabular numerals and automatic celebration banner at 08:00 AM.
+    - 6 calming one-thumb interactive checklist items (`Khuê nhớ...` for CCCD/documents, slides/backup, pen/notes/printed thesis, attire, breakfast/water, early sleep), auto-triggering multi-color confetti upon 6/6 completion.
+    - Dual persistence via `localStorage` (`khue_prep_checklist_v1`) + 30-day `SameSite=Lax` cookie fallback (`khue_prep_v1`) so progress survives accidental tab closes/reloads.
+- **Mobile One-Handed Ergonomics ([`components.css`](../src/styles/components.css)):**
+  - Tightened mobile section padding (`28px`) and full-width thumb-friendly pill buttons so Hero, Postcard + buttons, and Countdown + Checklist each sit cleanly in one phone screen.
+- **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 252ms**), `inspect.mjs` (**0 FAIL** across `1440px`, `768px`, `390px`, `320px`) + visual inspection.

@@ -1,21 +1,23 @@
 import { prefersReducedMotion } from "../utils/motion-preference.ts";
 
-interface Particle {
+interface BubbleParticle {
   x: number;
   y: number;
   radius: number;
   color: string;
   speedY: number;
-  speedX: number;
+  swayAmp: number;
+  swaySpeed: number;
   opacity: number;
   phase: number;
   pulseSpeed: number;
   depth: number;
+  isHollowBubble: boolean;
 }
 
 /**
- * Lightweight twinkling golden dust with subtle pointer parallax.
- * Uses 1x backing resolution and modest particle count so scrolling and confetti stay 60fps.
+ * Rising golden bubbles & subtle champagne bokeh with gentle pointer parallax.
+ * Stays at 1x resolution so scrolling and confetti remain 60fps.
  */
 export function initParticles(canvasId: string): () => void {
   const canvas = document.getElementById(canvasId) as HTMLCanvasElement | null;
@@ -35,8 +37,8 @@ export function initParticles(canvasId: string): () => void {
   let parallaxX = 0;
   let parallaxY = 0;
 
-  const colors = ["#D49B27", "#E8BA46", "#C88A12"];
-  const particles: Particle[] = [];
+  const colors = ["#D49B27", "#E8BA46", "#C88A12", "#F1C95C"];
+  const particles: BubbleParticle[] = [];
 
   function applyCanvasSize(w: number, h: number) {
     if (!canvas) return;
@@ -57,28 +59,32 @@ export function initParticles(canvasId: string): () => void {
 
   function handlePointerMove(e: PointerEvent) {
     if (e.pointerType === "touch") return;
-    targetParallaxX = (e.clientX / Math.max(1, viewportWidth) - 0.5) * 14;
-    targetParallaxY = (e.clientY / Math.max(1, viewportHeight) - 0.5) * 14;
+    targetParallaxX = (e.clientX / Math.max(1, viewportWidth) - 0.5) * 16;
+    targetParallaxY = (e.clientY / Math.max(1, viewportHeight) - 0.5) * 16;
   }
 
   window.addEventListener("resize", handleResize, { passive: true });
   window.addEventListener("pointermove", handlePointerMove, { passive: true });
   applyCanvasSize(viewportWidth, viewportHeight);
 
-  const particleCount = viewportWidth < 768 ? 14 : 24;
+  // Increased bubble count and clarity as requested while keeping render budget light
+  const particleCount = viewportWidth < 768 ? 26 : 44;
 
   for (let i = 0; i < particleCount; i++) {
+    const isHollowBubble = i % 3 === 0;
     particles.push({
       x: Math.random() * viewportWidth,
       y: Math.random() * viewportHeight,
-      radius: Math.random() * 1.9 + 0.9,
+      radius: isHollowBubble ? Math.random() * 4.2 + 3.2 : Math.random() * 2.4 + 1.4,
       color: colors[i % colors.length],
-      speedY: -(Math.random() * 0.22 + 0.06),
-      speedX: (Math.random() - 0.5) * 0.12,
-      opacity: Math.random() * 0.4 + 0.22,
+      speedY: -(Math.random() * 0.42 + 0.22),
+      swayAmp: Math.random() * 0.28 + 0.12,
+      swaySpeed: Math.random() * 0.018 + 0.008,
+      opacity: isHollowBubble ? Math.random() * 0.28 + 0.34 : Math.random() * 0.34 + 0.36,
       phase: Math.random() * Math.PI * 2,
-      pulseSpeed: Math.random() * 0.018 + 0.008,
+      pulseSpeed: Math.random() * 0.022 + 0.01,
       depth: Math.random() * 0.7 + 0.3,
+      isHollowBubble,
     });
   }
 
@@ -86,31 +92,40 @@ export function initParticles(canvasId: string): () => void {
     if (!isRunning || !ctx) return;
     ctx.clearRect(0, 0, viewportWidth, viewportHeight);
 
-    parallaxX += (targetParallaxX - parallaxX) * 0.03;
-    parallaxY += (targetParallaxY - parallaxY) * 0.03;
+    parallaxX += (targetParallaxX - parallaxX) * 0.035;
+    parallaxY += (targetParallaxY - parallaxY) * 0.035;
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.y += p.speedY;
-      p.x += p.speedX;
       p.phase += p.pulseSpeed;
+      p.x += Math.sin(p.phase * 0.9) * p.swayAmp;
 
-      if (p.y < -10) {
-        p.y = viewportHeight + 10;
+      if (p.y < -16) {
+        p.y = viewportHeight + 16;
         p.x = Math.random() * viewportWidth;
       }
-      if (p.x < -10) p.x = viewportWidth + 10;
-      if (p.x > viewportWidth + 10) p.x = -10;
+      if (p.x < -16) p.x = viewportWidth + 16;
+      if (p.x > viewportWidth + 16) p.x = -16;
 
-      const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.phase));
-      const drawX = p.x + parallaxX * (1 - p.depth) * 1.2;
-      const drawY = p.y + parallaxY * (1 - p.depth) * 1.2;
+      const currentOpacity = p.opacity * (0.68 + 0.32 * Math.sin(p.phase));
+      const drawX = p.x + parallaxX * (1 - p.depth) * 1.25;
+      const drawY = p.y + parallaxY * (1 - p.depth) * 1.25;
 
+      ctx.globalAlpha = currentOpacity;
       ctx.beginPath();
       ctx.arc(drawX, drawY, p.radius, 0, 6.283);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = currentOpacity;
-      ctx.fill();
+
+      if (p.isHollowBubble) {
+        ctx.fillStyle = "rgba(255, 251, 232, 0.24)";
+        ctx.fill();
+        ctx.lineWidth = 1.15;
+        ctx.strokeStyle = p.color;
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
     }
 
     ctx.globalAlpha = 1;

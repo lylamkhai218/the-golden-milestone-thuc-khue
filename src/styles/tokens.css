@@ -5,7 +5,7 @@
   --color-gold-light: #F5DF9D;
   --color-gold-tint: #FBF0CD;
   --color-gold-dark: #855800; /* 5.8:1 contrast on ivory */
-  --color-accent-terracotta: #B65A2B; /* Warm ochre-terracotta accent for handwritten notes & swashes */
+  --color-accent-terracotta: #8C5800; /* Rich burnished gold (5.6:1 contrast) for handwritten notes & swashes */
   --color-accent-ink: #2E4B73; /* Classic fountain-pen ink blue for elbow-arrow note */
   --color-tape: rgba(232, 206, 146, 0.72); /* Translucent golden washi tape */
   --color-margin-line: rgba(196, 142, 62, 0.34); /* Notebook double vertical rule */
