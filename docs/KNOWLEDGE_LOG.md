@@ -155,3 +155,15 @@
 - **Mobile One-Handed Ergonomics ([`components.css`](../src/styles/components.css)):**
   - Tightened mobile section padding (`28px`) and full-width thumb-friendly pill buttons so Hero, Postcard + buttons, and Countdown + Checklist each sit cleanly in one phone screen.
 - **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 252ms**), `inspect.mjs` (**0 FAIL** across `1440px`, `768px`, `390px`, `320px`) + visual inspection.
+
+
+---
+
+## [2026-12-08 12:00 GMT+7] — Single-Line Punchline Wrapping Across Mobile Viewports & Clean Checklist Footer
+
+- **Hero Subtitle Line-Break Fix ([`Hero.ts`](../src/components/Hero.ts), [`components.css`](../src/styles/components.css)):**
+  - Wrapped `phòng bảo vệ luận án Thạc sĩ!` inside `<span class="hero-punchline">` (`display: inline-block; white-space: nowrap;`) so `"bảo vệ"` never splits away from `"luận án Thạc sĩ!"` on iPhone 13 Safari (`390px`), `360px`, or `320px` screens.
+  - Scaled `.hero-subtitle-whisper` (`luận án Thạc sĩ!`) smaller (`clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem)` = `11px-13px`) while preserving visual clarity and zero horizontal overflow across all tested widths.
+- **Removed Checklist Storage Caption ([`PrepStation.ts`](../src/components/PrepStation.ts)):**
+  - Removed the visible `"Trạng thái tick được tự lưu trên trình duyệt này."` paragraph while keeping silent dual-storage persistence (`localStorage` + 30-day cookie fallback) active.
+- **Verification:** `lint.mjs` (**0 FAIL**), `tsc --noEmit` (**0 errors**), `vite build` (**Built in 259ms**), `inspect.mjs` (`1440px`, `768px`, `390px`, `360px`, `320px`: **0 FAIL**) + visual verification on `mobile-page-01.jpg`, `desktop-fold.jpg`, `desktop-page-02.jpg`.

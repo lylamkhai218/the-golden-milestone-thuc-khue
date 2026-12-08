@@ -80,10 +80,6 @@ export function renderPrepStation(): string {
         <div class="prep-checklist-list" id="prep-checklist-list">
           ${itemsHtml}
         </div>
-
-        <p class="prep-storage-note" id="prep-storage-note">
-          Trạng thái tick được tự lưu trên trình duyệt này.
-        </p>
       </div>
     </section>
   `;
@@ -133,7 +129,6 @@ export function initPrepStation(): () => void {
   // 2. Persistent Interactive Checklist
   const listEl = document.getElementById("prep-checklist-list");
   const pillEl = document.getElementById("prep-progress-pill");
-  const noteEl = document.getElementById("prep-storage-note");
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".prep-check-item"));
   const total = DEFENSE_ITEMS.length;
 
@@ -153,13 +148,6 @@ export function initPrepStation(): () => void {
       pillEl.textContent =
         count === total ? `${count}/${total} sẵn sàng!` : `${count}/${total} đã xong`;
       pillEl.classList.toggle("is-complete", count === total);
-    }
-
-    if (noteEl) {
-      noteEl.textContent =
-        count === total
-          ? "Mọi thứ đã sẵn sàng rồi. Tự tin bước vào phòng bảo vệ nhé Khuê!"
-          : "Trạng thái tick được tự lưu trên trình duyệt này.";
     }
 
     if (justCompletedAll) {
